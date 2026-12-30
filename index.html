@@ -15,12 +15,21 @@
 </head>
 <body class="antialiased selection:bg-[#E50914] selection:text-white" data-view="beranda">
 
+  <!-- CINEMATIC CURTAIN & OVERSIZED 10-LANGUAGE PRELOADER -->
+  <div id="preloader" class="cinema-preloader" aria-label="Loading StreamVibe">
+    <div class="preloader-curtain top"></div>
+    <div class="preloader-curtain bottom"></div>
+    <div class="preloader-center">
+      <p id="preloader-lang-text" class="preloader-lang-text">Welcome</p>
+    </div>
+  </div>
+
   <!-- Background Ambient Glow -->
   <div class="ambient-glow"></div>
 
-  <!-- TOP NAVBAR (Desktop: Full Navbar | Mobile: Brand + Search on Beranda/Simpan, hidden on Explore & Watch) -->
+  <!-- TOP NAVBAR (Full-Width Fluid Layout) -->
   <header id="top-header" class="sticky top-0 z-40 w-full bg-[#080808]/95 backdrop-blur-md border-b border-white/[0.07]">
-    <div class="max-w-[1280px] mx-auto px-8 h-[68px] flex items-center justify-between top-header-inner">
+    <div class="w-full max-w-none px-3 md:px-4 h-[68px] flex items-center justify-between top-header-inner">
       <!-- Left: Brand Logo -->
       <button onclick="navigateTo('beranda')" class="flex items-center gap-3 focus:outline-none group">
         <div class="w-8 h-8 rounded-[9px] bg-[#E50914] flex items-center justify-center text-white font-extrabold text-sm shadow-sm group-hover:bg-[#f6121d] transition">
@@ -52,8 +61,8 @@
     </div>
   </header>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main id="main-container" class="relative z-10 max-w-[1280px] mx-auto px-8 pt-6 pb-16">
+  <!-- MAIN CONTENT CONTAINER (Full-Width Fluid Layout) -->
+  <main id="main-container" class="relative z-10 w-full max-w-none px-3 md:px-4 pt-5 pb-16">
 
     <!-- ==========================================
          VIEW 1 & 2: BERANDA (Semua & Tab Genre)
@@ -70,34 +79,65 @@
 
       <!-- SUBVIEW A: TAB "SEMUA" (Desktop 1 & Mobile Red Beranda) -->
       <div id="beranda-semua-content">
-        <!-- Hero Banner Utama -->
-        <div class="hero-gradient rounded-[18px] p-7 md:p-8 relative overflow-hidden mb-7 min-h-[300px] flex flex-col justify-between hero-banner-box">
-          <!-- Top Badges -->
-          <div class="flex items-center justify-between">
-            <span class="inline-flex items-center gap-1.5 bg-[#8E1C20]/90 border border-white/10 text-white/95 text-[10px] font-bold tracking-wider uppercase px-3.5 py-1.5 rounded-full">
-              ● LIVE PREMIERE
-            </span>
-            <span class="inline-flex items-center gap-1 bg-[#141111]/90 border border-white/10 text-[#FACC15] text-xs font-bold px-3.5 py-1 rounded-full">
-              ★ 9.4
-            </span>
-          </div>
+        <!-- Hero Banner Utama (Oversized Full-Bleed Poster Backdrop) -->
+        <div id="hero-banner-box" class="hero-oversized rounded-[18px] relative overflow-hidden mb-7 flex flex-col justify-end hero-banner-box">
+          <!-- Backdrop Image & Dark Gradient Overlay -->
+          <img id="hero-backdrop-img" src="images/hero-re.jpg" alt="RESIDENT EVIL Backdrop" class="hero-backdrop-img" />
+          <div class="hero-backdrop-overlay"></div>
 
-          <!-- Bottom Hero Info -->
-          <div class="mt-14 hero-bottom-content">
-            <img src="images/re-title.png" alt="RESIDENT EVIL" class="hero-title-img hero-title" />
-            <p class="text-xs md:text-[13px] text-[#C4C4C4] mt-2.5 font-normal hero-meta">
-              Horror &nbsp;•&nbsp; Survival &nbsp;•&nbsp; 1j 50m &nbsp;•&nbsp; 4K HDR
+          <!-- Left-Aligned Cinematic Hero Content -->
+          <div class="hero-content-left relative z-10 flex flex-col items-start justify-end">
+            <!-- Top Badge & Tagline -->
+            <div class="flex items-center gap-2.5 mb-2.5 hero-badge-row">
+              <span id="hero-badge-pill" class="inline-flex items-center gap-1.5 bg-[#E50914] text-white text-[10px] font-extrabold tracking-wider uppercase px-3 py-1 rounded-md shadow-md shadow-[#E50914]/30">
+                ● LIVE PREMIERE
+              </span>
+              <span id="hero-tagline" class="text-xs md:text-[13px] text-white/80 font-medium tracking-wide">
+                Survive the outbreak.
+              </span>
+            </div>
+
+            <!-- Title Logo / Text -->
+            <div class="hero-title-wrap mt-1">
+              <img id="hero-title-logo" src="images/re-title.png" alt="RESIDENT EVIL" class="hero-title-img hero-title" />
+              <h1 id="hero-title-text" class="hidden text-3xl md:text-5xl font-black tracking-tight text-white uppercase leading-none hero-title">
+                RESIDENT EVIL
+              </h1>
+            </div>
+
+            <!-- Compact Metadata Row -->
+            <div id="hero-meta-row" class="flex items-center flex-wrap gap-2 text-xs md:text-[13px] text-[#D4D4D8] mt-3.5 font-medium hero-meta">
+              <span class="inline-flex items-center gap-1 text-[#FACC15] font-bold">★ 9.4</span>
+              <span class="text-white/40">•</span>
+              <span>2026</span>
+              <span class="text-white/40">•</span>
+              <span>1j 50m</span>
+              <span class="text-white/40">•</span>
+              <span>Horror, Survival, 4K HDR</span>
+            </div>
+
+            <!-- 2-3 Lines Synopsis -->
+            <p id="hero-synopsis" class="hero-synopsis mt-3 text-xs md:text-[13.5px]">
+              Ketika wabah biologis mematikan melumpuhkan Raccoon City dan mengubah penghuninya menjadi ancaman mengerikan, sekelompok penyintas harus menembus kegelapan malam sebelum fajar tiba.
             </p>
 
             <!-- Action Buttons -->
-            <div class="flex items-center gap-3 mt-5 hero-actions">
-              <button onclick="openWatchDetail('neon-horizon')" class="hero-play-btn bg-[#E50914] hover:bg-[#f6121d] active:scale-[0.99] text-white font-bold text-xs px-9 py-3.5 rounded-xl transition shadow-lg shadow-[#E50914]/20 inline-flex items-center justify-center gap-2">
-                <span class="mobile-play-triangle">▶</span>
+            <div class="flex items-center gap-3 mt-6 hero-actions">
+              <button id="hero-watch-btn" onclick="openWatchDetail(currentHeroMovieId)" class="hero-play-btn bg-[#E50914] hover:bg-[#f6121d] active:scale-[0.99] text-white font-bold text-xs md:text-[13px] px-8 py-3.5 rounded-xl transition shadow-lg shadow-[#E50914]/25 inline-flex items-center justify-center gap-2.5">
+                <span class="text-[11px]">▶</span>
                 <span>Tonton Sekarang</span>
               </button>
-              <button id="hero-save-btn" onclick="toggleSaveFilm('neon-horizon')" title="Tambah ke Daftar Simpan" class="w-11 h-11 rounded-xl bg-[#1A1617]/90 hover:bg-[#262022] border border-white/15 flex items-center justify-center text-white text-base font-bold transition flex-shrink-0">
+              <button id="hero-save-btn" onclick="toggleSaveFilm(currentHeroMovieId)" title="Tambah ke Daftar Simpan" class="w-11 h-11 rounded-xl bg-[#1A1617]/90 hover:bg-[#262022] border border-white/15 flex items-center justify-center text-white text-base font-bold transition flex-shrink-0">
                 +
               </button>
+            </div>
+
+            <!-- Bottom Slide Indicators -->
+            <div class="hero-slide-indicators mt-7" aria-label="Slide Indikator Hero">
+              <button onclick="selectHeroSlide(0)" class="hero-indicator-dot active" aria-label="Slide 1"></button>
+              <button onclick="selectHeroSlide(1)" class="hero-indicator-dot" aria-label="Slide 2"></button>
+              <button onclick="selectHeroSlide(2)" class="hero-indicator-dot" aria-label="Slide 3"></button>
+              <button onclick="selectHeroSlide(3)" class="hero-indicator-dot" aria-label="Slide 4"></button>
             </div>
           </div>
         </div>
@@ -135,7 +175,7 @@
          ========================================== -->
     <section id="view-watch" class="hidden">
       <!-- Video Player Box -->
-      <div class="player-gradient rounded-[18px] relative w-full h-[350px] md:h-[380px] flex flex-col justify-between p-5 overflow-hidden watch-player-box">
+      <div class="player-gradient rounded-[18px] relative w-full flex flex-col justify-between p-5 overflow-hidden watch-player-box">
         <!-- Top Player Bar -->
         <div class="flex items-center justify-between z-10">
           <button onclick="goBackFromWatch()" title="Kembali" class="w-9 h-9 rounded-full bg-[#120A0B]/75 hover:bg-black/90 border border-white/10 flex items-center justify-center text-white text-sm font-bold transition">
@@ -203,7 +243,7 @@
           <!-- Sinopsis -->
           <div class="mt-6">
             <h3 class="text-sm font-bold text-white mb-2">Sinopsis</h3>
-            <p id="watch-synopsis" class="text-xs text-[#A3A3A3] leading-relaxed max-w-[460px] watch-synopsis-text">
+            <p id="watch-synopsis" class="text-xs text-[#A3A3A3] leading-relaxed w-full watch-synopsis-text">
               Di kota metropolitan neo-Jakarta tahun 2099, seorang kurir data menemukan chip memori terlarang yang mengancam kekuasaan korporasi raksasa dan memaksanya bertahan hidup.
             </p>
           </div>
@@ -213,7 +253,7 @@
         <div class="lg:col-span-6">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-bold text-white">Ulasan &amp; Rating</h3>
-            <button onclick="handleWriteReviewClick()" class="write-review-pill bg-[#250E10] hover:bg-[#351215] border border-[#E50914]/30 text-[#FF7A7E] text-[11px] font-semibold px-3 py-1 rounded-full transition">
+            <button id="toggle-review-form-btn" onclick="handleWriteReviewClick()" class="write-review-pill btn-interactive bg-[#250E10] hover:bg-[#351215] border border-[#E50914]/30 text-[#FF7A7E] text-[11px] font-semibold px-3.5 py-1.5 rounded-full transition">
               + Tulis Ulasan
             </button>
           </div>
@@ -221,67 +261,105 @@
           <!-- Rating Summary Box -->
           <div class="bg-[#121212] card-border rounded-xl p-4 flex items-center gap-6 mb-3">
             <div class="min-w-[85px]">
-              <div id="watch-rating-score" class="text-3xl font-extrabold text-white leading-none">9.4</div>
-              <div class="text-[#E50914] md:text-[#FACC15] text-[11px] tracking-widest mt-1">★★★★★</div>
-              <div class="text-[11px] text-[#7A7A7A] mt-0.5">12.4rb ulasan</div>
+              <div id="watch-rating-score" class="text-3xl font-extrabold text-white leading-none">0.0</div>
+              <div id="watch-rating-stars" class="text-[#E50914] md:text-[#FACC15] text-[11px] tracking-widest mt-1">☆☆☆☆☆</div>
+              <div id="watch-review-count" class="text-[11px] text-[#7A7A7A] mt-0.5">0 ulasan</div>
             </div>
 
-            <div class="flex-1 space-y-2">
+            <div class="flex-1 space-y-1.5">
               <div class="flex items-center gap-3 text-[11px] text-[#A3A3A3]">
                 <span class="w-5 text-right">5 ★</span>
                 <div class="flex-1 h-1.5 bg-[#242424] rounded-full overflow-hidden">
-                  <div class="h-full bg-[#E50914] rounded-full rating-bar-5"></div>
+                  <div id="rating-bar-5" class="h-full bg-[#E50914] rounded-full transition-all duration-500 rating-bar-5"></div>
                 </div>
               </div>
               <div class="flex items-center gap-3 text-[11px] text-[#A3A3A3]">
                 <span class="w-5 text-right">4 ★</span>
                 <div class="flex-1 h-1.5 bg-[#242424] rounded-full overflow-hidden">
-                  <div class="h-full bg-[#E50914] rounded-full rating-bar-4"></div>
+                  <div id="rating-bar-4" class="h-full bg-[#E50914] rounded-full transition-all duration-500 rating-bar-4"></div>
                 </div>
               </div>
               <div class="flex items-center gap-3 text-[11px] text-[#A3A3A3]">
                 <span class="w-5 text-right">3 ★</span>
                 <div class="flex-1 h-1.5 bg-[#242424] rounded-full overflow-hidden">
-                  <div class="h-full bg-[#E50914] rounded-full rating-bar-3"></div>
+                  <div id="rating-bar-3" class="h-full bg-[#E50914] rounded-full transition-all duration-500 rating-bar-3"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] text-[#A3A3A3]">
+                <span class="w-5 text-right">2 ★</span>
+                <div class="flex-1 h-1.5 bg-[#242424] rounded-full overflow-hidden">
+                  <div id="rating-bar-2" class="h-full bg-[#E50914] rounded-full transition-all duration-500 rating-bar-2"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] text-[#A3A3A3]">
+                <span class="w-5 text-right">1 ★</span>
+                <div class="flex-1 h-1.5 bg-[#242424] rounded-full overflow-hidden">
+                  <div id="rating-bar-1" class="h-full bg-[#E50914] rounded-full transition-all duration-500 rating-bar-1"></div>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- Interactive Write Review Form (Collapsible) -->
+          <form id="write-review-form" onsubmit="submitUserReview(event)" class="hidden bg-[#141414] border border-[#E50914]/30 rounded-xl p-4 mb-3 review-form-box">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-xs font-bold text-white">Tulis Ulasan Film Ini</h4>
+              <button type="button" onclick="closeWriteReviewForm()" class="text-[#8E8E8E] hover:text-white text-xs font-bold px-1.5 py-0.5 rounded transition">✕</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div>
+                <label for="review-name-input" class="block text-[11px] text-[#A3A3A3] mb-1">Nama Pengguna</label>
+                <input
+                  id="review-name-input"
+                  type="text"
+                  maxlength="40"
+                  required
+                  placeholder="Contoh: Budi Santoso"
+                  class="w-full bg-[#0C0C0C] border border-white/10 focus:border-[#E50914]/60 rounded-lg px-3 py-2 text-xs text-white placeholder-[#5E5E5E] outline-none transition"
+                />
+              </div>
+
+              <div>
+                <label class="block text-[11px] text-[#A3A3A3] mb-1">Pilih Bintang (Skor Otomatis)</label>
+                <div id="review-star-picker" class="flex items-center gap-1.5 bg-[#0C0C0C] border border-white/10 rounded-lg px-3 py-2">
+                  <button type="button" onclick="selectReviewStar(1)" data-star="1" class="review-star-btn active text-base leading-none" title="1 Bintang (2.0 / 10)">★</button>
+                  <button type="button" onclick="selectReviewStar(2)" data-star="2" class="review-star-btn active text-base leading-none" title="2 Bintang (4.0 / 10)">★</button>
+                  <button type="button" onclick="selectReviewStar(3)" data-star="3" class="review-star-btn active text-base leading-none" title="3 Bintang (6.0 / 10)">★</button>
+                  <button type="button" onclick="selectReviewStar(4)" data-star="4" class="review-star-btn active text-base leading-none" title="4 Bintang (8.0 / 10)">★</button>
+                  <button type="button" onclick="selectReviewStar(5)" data-star="5" class="review-star-btn active text-base leading-none" title="5 Bintang (10.0 / 10)">★</button>
+                  <span id="selected-rating-label" class="ml-auto bg-[#1A1408] border border-[#FACC15]/30 rounded px-2 py-0.5 text-[11px] font-bold text-[#FACC15]">★ 10.0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="review-comment-input" class="block text-[11px] text-[#A3A3A3] mb-1">Komentar / Ulasan</label>
+              <textarea
+                id="review-comment-input"
+                rows="3"
+                maxlength="320"
+                required
+                placeholder="Bagaimana pendapatmu tentang alur cerita, visual, atau akting di film ini?"
+                class="w-full bg-[#0C0C0C] border border-white/10 focus:border-[#E50914]/60 rounded-lg px-3 py-2 text-xs text-white placeholder-[#5E5E5E] outline-none transition resize-none"
+              ></textarea>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <span id="review-form-feedback" class="text-[11px] text-[#4ADE80] font-medium hidden">Ulasan berhasil dikirim!</span>
+              <div class="flex items-center gap-2 ml-auto">
+                <button type="button" onclick="closeWriteReviewForm()" class="px-3.5 py-2 rounded-lg bg-[#1F1F1F] hover:bg-[#2A2A2A] text-[#CFCFCF] text-xs font-semibold transition">
+                  Batal
+                </button>
+                <button type="submit" class="btn-interactive px-4 py-2 rounded-lg bg-[#E50914] hover:bg-[#f6121d] text-white text-xs font-bold shadow-md shadow-[#E50914]/25 transition">
+                  Kirim Ulasan
+                </button>
+              </div>
+            </div>
+          </form>
 
           <!-- User Reviews Container -->
-          <div id="watch-reviews-list" class="space-y-2.5">
-            <!-- User Comment 1 -->
-            <div class="bg-[#121212] card-border rounded-xl p-3.5">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-6 h-6 rounded-full bg-[#4D1215] text-[#FF8A8E] text-[11px] font-bold flex items-center justify-center">
-                    R
-                  </div>
-                  <span class="text-xs font-bold text-white">Raka Pratama</span>
-                </div>
-                <span class="text-xs font-bold text-[#FACC15]">★ 9.5</span>
-              </div>
-              <p class="text-xs text-[#A3A3A3] mt-2 leading-relaxed">
-                Visual cyberpunk-nya detail banget, audio dan alurnya bikin betah sampai kredit akhir!
-              </p>
-            </div>
-
-            <!-- User Comment 2 -->
-            <div class="bg-[#121212] card-border rounded-xl p-3.5">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-6 h-6 rounded-full bg-[#4D1215] text-[#FF8A8E] text-[11px] font-bold flex items-center justify-center">
-                    D
-                  </div>
-                  <span class="text-xs font-bold text-white">Dina Larasati</span>
-                </div>
-                <span class="text-xs font-bold text-[#FACC15]">★ 9.0</span>
-              </div>
-              <p class="text-xs text-[#A3A3A3] mt-2 leading-relaxed">
-                Plot twist di babak ketiga benar-benar di luar dugaan. Wajib masuk daftar tontonan.
-              </p>
-            </div>
-          </div>
+          <div id="watch-reviews-list" class="space-y-2.5"></div>
         </div>
       </div>
     </section>

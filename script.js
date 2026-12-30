@@ -200,11 +200,69 @@ let savedMoviesList = [
   }
 ];
 
+// Data Slide Unggulan Hero Banner (Oversized Backdrop)
+const heroSlidesData = [
+  {
+    id: 'neon-horizon',
+    badge: '● LIVE PREMIERE',
+    tagline: 'Survive the outbreak.',
+    titleLogo: 'images/re-title.png',
+    titleText: 'RESIDENT EVIL',
+    backdrop: 'images/hero-re.jpg',
+    rating: '9.4',
+    year: '2026',
+    duration: '1j 50m',
+    genreLabel: 'Horror, Survival, 4K HDR',
+    synopsis: 'Ketika wabah biologis mematikan melumpuhkan Raccoon City dan mengubah penghuninya menjadi ancaman mengerikan, sekelompok penyintas harus menembus kegelapan malam sebelum fajar tiba.'
+  },
+  {
+    id: 'heretic-2024',
+    badge: '98% COCOK',
+    tagline: 'Tidak ada jalan keluar dari surga yang terkutuk.',
+    titleLogo: null,
+    titleText: 'KIJSADA PARADISE',
+    backdrop: 'images/horror1.jpg',
+    rating: '9.2',
+    year: '2026',
+    duration: '1j 54m',
+    genreLabel: 'Horror, Mystery, 4K HDR',
+    synopsis: 'Sebuah ekspedisi ke pulau terpencil mengungkap ritual kuno yang menguji batas kewarasan setiap pengunjung yang berani melangkah masuk.'
+  },
+  {
+    id: 'the-monkey-2025',
+    badge: 'TRENDING #2',
+    tagline: 'Jangan biarkan perairan gelap memanggil namamu.',
+    titleLogo: null,
+    titleText: 'BEWARE BOIÚNA',
+    backdrop: 'images/horror4.jpg',
+    rating: '8.7',
+    year: '2026',
+    duration: '1j 41m',
+    genreLabel: 'Horror, Folklore, 4K HDR',
+    synopsis: 'Legenda ular raksasa Amazon bangkit dari kedalaman sungai berkabut, memaksa penduduk tepian hutan berjuang mempertahankan hidup mereka.'
+  },
+  {
+    id: 'backrooms-2026',
+    badge: 'EXCLUSIVE',
+    tagline: 'Satu undangan grup mengubah segalanya.',
+    titleLogo: null,
+    titleText: 'NEW GROUP',
+    backdrop: 'images/horror3.jpg',
+    rating: '8.8',
+    year: '2026',
+    duration: '2j 02m',
+    genreLabel: 'Horror, Thriller, 4K HDR',
+    synopsis: 'Para siswa yang tergabung dalam ruang obrolan misterius mulai mengalami teror berantai di dunia nyata yang tak bisa mereka hentikan.'
+  }
+];
+
 // State Aplikasi
 let currentView = 'beranda';
 let previousView = 'beranda';
 let currentGenreTab = 'Semua';
 let currentWatchMovieId = 'neon-horizon';
+let currentHeroMovieId = 'neon-horizon';
+let currentHeroSlideIndex = 0;
 let isVideoPlaying = false;
 
 // ==========================================
@@ -355,7 +413,7 @@ function renderHomeSemua() {
   const continueGrid = document.getElementById('continue-watching-grid');
   continueGrid.innerHTML = continueWatchingData.map((item, idx) => `
     <div onclick="openWatchDetail('${item.id}')" class="cursor-pointer group min-w-0 stagger-item stagger-${(idx % 10) + 1}">
-      <div class="${item.colorClass} card-border rounded-[14px] h-[132px] w-full poster-card relative overflow-hidden continue-watching-thumb"></div>
+      <div class="${item.colorClass} card-border rounded-[14px] w-full poster-card relative overflow-hidden continue-watching-thumb"></div>
       <h3 class="text-xs font-bold text-white mt-2.5 truncate group-hover:text-[#FF5A5F] transition">${item.title}</h3>
       <p class="text-[11px] text-[#8E8E8E] mt-0.5 truncate">${item.subtitle}</p>
     </div>
@@ -364,7 +422,7 @@ function renderHomeSemua() {
   // 2. Dipilih Khusus Untukmu (4 Kartu di Desktop, 2x2 di Mobile, dengan Staggered Entrance)
   const chosenGrid = document.getElementById('chosen-for-you-grid');
   chosenGrid.innerHTML = chosenForYouHome.map((item, idx) => `
-    <div onclick="openWatchDetail('${item.id}')" class="${item.colorClass} card-border rounded-[14px] h-[155px] p-3.5 cursor-pointer poster-card relative overflow-hidden flex items-start justify-start chosen-card-box stagger-item stagger-${(idx % 10) + 4}">
+    <div onclick="openWatchDetail('${item.id}')" class="${item.colorClass} card-border rounded-[14px] p-3.5 cursor-pointer poster-card relative overflow-hidden flex items-start justify-start chosen-card-box stagger-item stagger-${(idx % 10) + 4}">
       <span class="bg-[#180C0D]/90 border border-white/10 text-[#FF7A7E] text-[10px] font-bold px-3 py-1 rounded-full">
         ${item.match}
       </span>
@@ -391,7 +449,7 @@ function renderGenreTabContent(genre) {
       : '';
     return `
       <div onclick="openWatchDetail('${movie.id}')" class="cursor-pointer group min-w-0 stagger-item stagger-${(idx % 10) + 1}">
-        <div class="${colorClass} card-border rounded-[14px] h-[230px] p-3.5 poster-card relative overflow-hidden flex items-start genre-poster-box">
+        <div class="${colorClass} card-border rounded-[14px] p-3.5 poster-card relative overflow-hidden flex items-start genre-poster-box">
           ${posterImgHtml}
           <span class="poster-match-badge bg-[#180C0D]/90 border border-white/10 text-[#FF7A7E] text-[10px] font-bold px-3 py-1 rounded-full">
             ${movie.match}
@@ -603,11 +661,12 @@ function openWatchDetail(movieId) {
   document.getElementById('watch-badge').textContent = movie.badge || '4K HDR';
   document.getElementById('watch-meta').innerHTML = `${movie.year} &nbsp;•&nbsp; ${movie.genre} &nbsp;•&nbsp; ${movie.duration} &nbsp;•&nbsp; 16+`;
   document.getElementById('watch-synopsis').textContent = movie.synopsis;
-  document.getElementById('watch-rating-score').textContent = movie.rating;
 
   isVideoPlaying = false;
   document.getElementById('player-play-icon').textContent = '▶';
 
+  closeWriteReviewForm();
+  renderMovieReviews(movieId, movie);
   updateWatchSaveButtonUI();
 
   // Update Share Modal info
@@ -627,10 +686,68 @@ function isFilmSaved(movieId) {
   return savedMoviesList.some(item => item.id === movieId);
 }
 
+function selectHeroSlide(index) {
+  const slide = heroSlidesData[index];
+  if (!slide) return;
+
+  currentHeroSlideIndex = index;
+  currentHeroMovieId = slide.id;
+
+  const backdropImg = document.getElementById('hero-backdrop-img');
+  const badgePill = document.getElementById('hero-badge-pill');
+  const taglineEl = document.getElementById('hero-tagline');
+  const titleLogo = document.getElementById('hero-title-logo');
+  const titleText = document.getElementById('hero-title-text');
+  const metaRow = document.getElementById('hero-meta-row');
+  const synopsisEl = document.getElementById('hero-synopsis');
+
+  if (backdropImg) {
+    backdropImg.src = slide.backdrop;
+    backdropImg.alt = `${slide.titleText} Backdrop`;
+  }
+  if (badgePill) badgePill.textContent = slide.badge;
+  if (taglineEl) taglineEl.textContent = slide.tagline;
+
+  if (titleLogo && titleText) {
+    if (slide.titleLogo) {
+      titleLogo.src = slide.titleLogo;
+      titleLogo.classList.remove('hidden');
+      titleText.classList.add('hidden');
+    } else {
+      titleLogo.classList.add('hidden');
+      titleText.textContent = slide.titleText;
+      titleText.classList.remove('hidden');
+    }
+  }
+
+  if (metaRow) {
+    metaRow.innerHTML = `
+      <span class="inline-flex items-center gap-1 text-[#FACC15] font-bold">★ ${slide.rating}</span>
+      <span class="text-white/40">•</span>
+      <span>${slide.year}</span>
+      <span class="text-white/40">•</span>
+      <span>${slide.duration}</span>
+      <span class="text-white/40">•</span>
+      <span>${slide.genreLabel}</span>
+    `;
+  }
+
+  if (synopsisEl) {
+    synopsisEl.textContent = slide.synopsis;
+  }
+
+  // Update active indicator dot
+  document.querySelectorAll('.hero-indicator-dot').forEach((dot, idx) => {
+    dot.classList.toggle('active', idx === index);
+  });
+
+  updateHeroSaveButtonUI();
+}
+
 function updateHeroSaveButtonUI() {
   const btn = document.getElementById('hero-save-btn');
   if (!btn) return;
-  if (isFilmSaved('neon-horizon')) {
+  if (isFilmSaved(currentHeroMovieId)) {
     btn.textContent = '✓';
     btn.classList.add('border-[#E50914]/50', 'text-[#FF6B6E]');
   } else {
@@ -687,28 +804,243 @@ function removeSavedFilm(movieId) {
   updateWatchSaveButtonUI();
 }
 
-function handleWriteReviewClick() {
-  const listEl = document.getElementById('watch-reviews-list');
-  if (!listEl || document.getElementById('new-user-review')) return;
+// ==========================================
+// USER REVIEWS SYSTEM (Empty by Default + Automatic Rating Calculation)
+// ==========================================
+const REVIEWS_STORAGE_KEY = 'streamvibe_movie_reviews_v2';
+let selectedReviewScore = 10.0;
+let selectedReviewStars = 5;
 
-  const reviewCard = document.createElement('div');
-  reviewCard.id = 'new-user-review';
-  reviewCard.className = 'bg-[#121212] card-border rounded-xl p-3.5';
-  reviewCard.innerHTML = `
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-6 h-6 rounded-full bg-[#E50914] text-white text-[11px] font-bold flex items-center justify-center">
-          A
-        </div>
-        <span class="text-xs font-bold text-white">Anda (StreamVibe User)</span>
+function loadReviewsStore() {
+  try {
+    // Bersihkan data dummy lama jika masih tersimpan di browser
+    localStorage.removeItem('streamvibe_movie_reviews_v1');
+    const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+    if (raw) {
+      return JSON.parse(raw);
+    }
+  } catch (e) {
+    // Fallback in-memory if storage blocked
+  }
+  return {};
+}
+
+function saveReviewsStore(store) {
+  try {
+    localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(store));
+  } catch (e) {
+    // Ignore storage quota errors
+  }
+}
+
+let movieReviewsStore = loadReviewsStore();
+
+function getReviewsForMovie(movieId) {
+  if (!Array.isArray(movieReviewsStore[movieId])) {
+    movieReviewsStore[movieId] = [];
+  }
+  return movieReviewsStore[movieId];
+}
+
+function escapeHtmlText(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function renderMovieReviews(movieId, movieObj) {
+  const movie = movieObj || findMovieById(movieId);
+  const reviews = getReviewsForMovie(movieId);
+  const listEl = document.getElementById('watch-reviews-list');
+  if (!listEl) return;
+
+  const scoreEl = document.getElementById('watch-rating-score');
+  const countEl = document.getElementById('watch-review-count');
+  const starsEl = document.getElementById('watch-rating-stars');
+
+  const total = reviews.length;
+  let avgScore = 0;
+
+  if (total > 0) {
+    const sumReviews = reviews.reduce((acc, r) => acc + Number(r.rating || 0), 0);
+    avgScore = +(sumReviews / total).toFixed(1);
+  }
+
+  if (scoreEl) scoreEl.textContent = avgScore.toFixed(1);
+  if (countEl) countEl.textContent = `${total} ulasan`;
+
+  if (starsEl) {
+    const fullStars = total === 0 ? 0 : Math.max(1, Math.min(5, Math.round(avgScore / 2)));
+    starsEl.textContent = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
+  }
+
+  // Hitung distribusi bar bintang (5★ s/d 1★) secara otomatis murni dari ulasan manual
+  const bucketCounts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  reviews.forEach(r => {
+    const starBucket = r.stars
+      ? Math.max(1, Math.min(5, Number(r.stars)))
+      : Math.max(1, Math.min(5, Math.round(Number(r.rating || 0) / 2)));
+    bucketCounts[starBucket] += 1;
+  });
+
+  [5, 4, 3, 2, 1].forEach(star => {
+    const barEl = document.getElementById(`rating-bar-${star}`);
+    if (barEl) {
+      const pct = total === 0 ? 0 : Math.round((bucketCounts[star] / total) * 100);
+      barEl.style.width = `${pct}%`;
+    }
+  });
+
+  // Sinkronkan rating di modal Bagikan jika film sudah memiliki ulasan
+  const shareMetaEl = document.getElementById('share-modal-meta');
+  if (shareMetaEl && movie) {
+    const ratingText = total > 0 ? avgScore.toFixed(1) : '0.0';
+    shareMetaEl.innerHTML = `${movie.year} &nbsp;•&nbsp; ${movie.genre.split(',')[0]} &nbsp;•&nbsp; ★ ${ratingText}`;
+  }
+
+  if (total === 0) {
+    listEl.innerHTML = `
+      <div class="bg-[#121212] card-border rounded-xl p-6 text-center">
+        <p class="text-xs font-semibold text-white/85">Belum ada ulasan pengguna</p>
+        <p class="text-[11px] text-[#7A7A7A] mt-1">Klik tombol <span class="text-[#FF7A7E] font-semibold">+ Tulis Ulasan</span> di atas untuk memberikan rating dan ulasan pertama.</p>
       </div>
-      <span class="text-xs font-bold text-[#FACC15]">★ 9.8</span>
-    </div>
-    <p class="text-xs text-[#A3A3A3] mt-2 leading-relaxed">
-      Sinematografi dan atmosfer sci-fi yang luar biasa! Sangat direkomendasikan.
-    </p>
-  `;
-  listEl.prepend(reviewCard);
+    `;
+    return;
+  }
+
+  listEl.innerHTML = reviews.map((rev, idx) => {
+    return `
+      <div class="review-card-item bg-[#121212] card-border rounded-xl p-3.5 stagger-item stagger-${(idx % 10) + 1}">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-6 h-6 rounded-full bg-[#E50914] text-white text-[11px] font-bold flex items-center justify-center flex-shrink-0 uppercase">
+              ${escapeHtmlText(rev.initial || rev.name.charAt(0))}
+            </div>
+            <span class="text-xs font-bold text-white truncate">${escapeHtmlText(rev.name)}</span>
+            <span class="text-[10px] text-[#6E6E6E] hidden sm:inline">• ${escapeHtmlText(rev.date || 'Baru saja')}</span>
+          </div>
+          <span class="text-xs font-bold text-[#FACC15] flex-shrink-0">★ ${Number(rev.rating).toFixed(1)}</span>
+        </div>
+
+        <p class="text-xs text-[#A3A3A3] mt-2 leading-relaxed break-words">
+          ${escapeHtmlText(rev.comment)}
+        </p>
+
+        <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-white/[0.05]">
+          <span class="text-[10px] text-[#6E6E6E] sm:hidden">${escapeHtmlText(rev.date || 'Baru saja')}</span>
+          <div class="flex items-center gap-2 ml-auto">
+            <button onclick="toggleLikeReview('${rev.id}')" class="review-like-btn ${rev.liked ? 'liked' : 'text-[#8E8E8E] bg-white/[0.03] border-white/10'} border rounded-full px-2.5 py-0.5 text-[10px] font-semibold inline-flex items-center gap-1 hover:text-white">
+              <span>♥</span>
+              <span>Membantu (${rev.likes || 0})</span>
+            </button>
+            <button onclick="deleteUserReview('${rev.id}')" title="Hapus ulasan" class="text-[11px] text-[#7A7A7A] hover:text-[#FF6B6E] transition ml-2">Hapus</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function handleWriteReviewClick() {
+  const formEl = document.getElementById('write-review-form');
+  const toggleBtn = document.getElementById('toggle-review-form-btn');
+  if (!formEl) return;
+
+  const isHidden = formEl.classList.contains('hidden');
+  if (isHidden) {
+    formEl.classList.remove('hidden');
+    if (toggleBtn) toggleBtn.textContent = '✕ Tutup Form';
+    selectReviewStar(5);
+    setTimeout(() => {
+      const nameInput = document.getElementById('review-name-input');
+      if (nameInput) nameInput.focus();
+    }, 60);
+  } else {
+    closeWriteReviewForm();
+  }
+}
+
+function closeWriteReviewForm() {
+  const formEl = document.getElementById('write-review-form');
+  const toggleBtn = document.getElementById('toggle-review-form-btn');
+  const feedbackEl = document.getElementById('review-form-feedback');
+  if (formEl) formEl.classList.add('hidden');
+  if (toggleBtn) toggleBtn.textContent = '+ Tulis Ulasan';
+  if (feedbackEl) feedbackEl.classList.add('hidden');
+}
+
+function selectReviewStar(starCount) {
+  const clampedStars = Math.max(1, Math.min(5, Number(starCount) || 5));
+  selectedReviewStars = clampedStars;
+  // Konversi otomatis pilihan 1-5 bintang menjadi skor skala 10 (2.0, 4.0, 6.0, 8.0, 10.0)
+  selectedReviewScore = +(clampedStars * 2).toFixed(1);
+
+  const labelEl = document.getElementById('selected-rating-label');
+  if (labelEl) {
+    labelEl.textContent = `★ ${selectedReviewScore.toFixed(1)}`;
+  }
+
+  document.querySelectorAll('#review-star-picker .review-star-btn').forEach(btn => {
+    const s = Number(btn.getAttribute('data-star'));
+    btn.classList.toggle('active', s <= clampedStars);
+  });
+}
+
+function submitUserReview(event) {
+  event.preventDefault();
+  const nameInput = document.getElementById('review-name-input');
+  const commentInput = document.getElementById('review-comment-input');
+
+  const name = (nameInput?.value || '').trim();
+  const comment = (commentInput?.value || '').trim();
+
+  if (!name || !comment) return;
+
+  const movie = findMovieById(currentWatchMovieId);
+  const reviews = getReviewsForMovie(currentWatchMovieId);
+
+  const newReview = {
+    id: `user-rev-${Date.now()}`,
+    name,
+    initial: name.charAt(0).toUpperCase(),
+    stars: selectedReviewStars,
+    rating: selectedReviewScore,
+    comment,
+    date: 'Baru saja',
+    likes: 0,
+    liked: false,
+    isUser: true
+  };
+
+  reviews.unshift(newReview);
+  saveReviewsStore(movieReviewsStore);
+
+  if (commentInput) commentInput.value = '';
+  renderMovieReviews(currentWatchMovieId, movie);
+  closeWriteReviewForm();
+}
+
+function toggleLikeReview(reviewId) {
+  const movie = findMovieById(currentWatchMovieId);
+  const reviews = getReviewsForMovie(currentWatchMovieId);
+  const target = reviews.find(r => r.id === reviewId);
+  if (!target) return;
+
+  target.liked = !target.liked;
+  target.likes = Math.max(0, (target.likes || 0) + (target.liked ? 1 : -1));
+  saveReviewsStore(movieReviewsStore);
+  renderMovieReviews(currentWatchMovieId, movie);
+}
+
+function deleteUserReview(reviewId) {
+  const movie = findMovieById(currentWatchMovieId);
+  const reviews = getReviewsForMovie(currentWatchMovieId);
+  movieReviewsStore[currentWatchMovieId] = reviews.filter(r => r.id !== reviewId);
+  saveReviewsStore(movieReviewsStore);
+  renderMovieReviews(currentWatchMovieId, movie);
 }
 
 // Video Player Interactive Controls
@@ -789,12 +1121,78 @@ function copyShareLink() {
   }, 1800);
 }
 
-// Initialize SPA on DOMContentLoaded
+// Daftar 10 Bahasa Sapaan Pembuka Preloader (Bahasa Indonesia di urutan ke-10 / terakhir)
+const preloaderGreetings = [
+  'Welcome',        // 1. English
+  'ようこそ',       // 2. Japanese
+  '환영합니다',     // 3. Korean
+  'Bienvenido',     // 4. Spanish
+  'Bienvenue',      // 5. French
+  'Willkommen',     // 6. German
+  'Benvenuti',      // 7. Italian
+  'مرحباً',         // 8. Arabic
+  '欢迎',           // 9. Chinese
+  'Selamat Datang'  // 10. Indonesia (Posisi terakhir)
+];
+
+const LANG_INTERVAL_MS = 155;
+const FINAL_HOLD_MS = 280;
+
+// Initialize SPA on DOMContentLoaded & 10-Language Cinematic Curtain Preloader
 document.addEventListener('DOMContentLoaded', () => {
+  const preloader = document.getElementById('preloader');
+  if (preloader) {
+    document.body.style.overflow = 'hidden';
+  }
+
   updateNavbarActiveState();
   updateGenrePillsUI();
   renderHomeSemua();
   renderExploreList();
   renderSimpanView();
-  triggerFadeUpAnimation(document.getElementById('view-beranda'));
+});
+
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('preloader');
+  const langTextEl = document.getElementById('preloader-lang-text');
+  if (!preloader) return;
+
+  let currentLangIdx = 0;
+
+  if (langTextEl) {
+    langTextEl.textContent = preloaderGreetings[0];
+  }
+
+  const langTimer = setInterval(() => {
+    currentLangIdx += 1;
+
+    if (currentLangIdx < preloaderGreetings.length) {
+      if (langTextEl) {
+        langTextEl.textContent = preloaderGreetings[currentLangIdx];
+        langTextEl.style.animation = 'none';
+        void langTextEl.offsetWidth;
+        langTextEl.style.animation = '';
+
+        if (currentLangIdx === preloaderGreetings.length - 1) {
+          langTextEl.classList.add('is-final-lang');
+        }
+      }
+    }
+
+    // Setelah bahasa ke-10 ("Selamat Datang") tampil, tahan sebesar FINAL_HOLD_MS lalu buka tirai
+    if (currentLangIdx >= preloaderGreetings.length - 1) {
+      clearInterval(langTimer);
+
+      setTimeout(() => {
+        preloader.classList.add('is-done');
+        triggerFadeUpAnimation(document.getElementById('view-beranda'));
+
+        setTimeout(() => {
+          preloader.style.pointerEvents = 'none';
+          preloader.style.visibility = 'hidden';
+          document.body.style.overflow = '';
+        }, 800);
+      }, FINAL_HOLD_MS);
+    }
+  }, LANG_INTERVAL_MS);
 });
